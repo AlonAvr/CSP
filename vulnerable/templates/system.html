@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>System</h2>
+
+{% if new_client_name %}
+    <div class="alert alert-success">
+        <!-- VULNERABLE: rendered as raw HTML so script tags fire -->
+        New client added: {{ new_client_name }}
+    </div>
+{% endif %}
+
+<div class="card p-3 mb-3">
+    <h4>Add new client</h4>
+    <form method="POST">
+        <div class="mb-2">
+            <label>Name</label>
+            <input class="form-control" name="name" required>
+        </div>
+        <div class="mb-2">
+            <label>Package</label>
+            <input class="form-control" name="package" placeholder="e.g. Fiber 1Gbps">
+        </div>
+        <div class="mb-2">
+            <label>Sector</label>
+            <input class="form-control" name="sector" placeholder="e.g. Business">
+        </div>
+        <button class="btn btn-success">Add</button>
+    </form>
+</div>
+
+<div class="card p-3">
+    <h4>All clients</h4>
+    <table class="table table-sm">
+        <thead><tr><th>Name</th><th>Package</th><th>Sector</th></tr></thead>
+        <tbody>
+        {% for c in clients %}
+            <tr>
+                <!-- VULNERABLE: rendered raw -->
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

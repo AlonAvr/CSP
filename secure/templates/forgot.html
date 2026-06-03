@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Forgot password</h2>
+<form method="POST" class="card p-3">
+    <div class="mb-2">
+        <label>Your email</label>
+        <input class="form-control" name="email" type="email" required>
+    </div>
+    <button class="btn btn-warning">Send reset token</button>
+    <div class="mt-2">
+        <a href="/reset">Already have a token?</a>
+    </div>
+</form>
+{% endblock %}

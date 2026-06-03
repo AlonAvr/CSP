@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reset password</h2>
+<form method="POST" class="card p-3">
+    <div class="mb-2">
+        <label>Reset token (SHA-1 from your email)</label>
+        <input class="form-control" name="token" required>
+    </div>
+    <div class="mb-2">
+        <label>New password</label>
+        <input class="form-control" name="new" type="password" required>
+    </div>
+    <button class="btn btn-primary">Reset</button>
+</form>
+{% endblock %}

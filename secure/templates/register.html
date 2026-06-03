@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST" class="card p-3">
+    <div class="mb-2">
+        <label>Username</label>
+        <input class="form-control" name="username" required>
+    </div>
+    <div class="mb-2">
+        <label>Email</label>
+        <input class="form-control" name="email" type="text" required>
+    </div>
+    <div class="mb-2">
+        <label>Password</label>
+        <input class="form-control" name="password" type="password" required>
+        <small class="text-muted">
+            Must be at least 10 chars, with uppercase, lowercase, digit and special character.
+        </small>
+    </div>
+    <button class="btn btn-primary">Register</button>
+    <a href="/login" class="mt-2">already have an account?</a>
+</form>
+{% endblock %}
